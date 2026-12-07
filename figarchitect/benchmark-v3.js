@@ -19,7 +19,7 @@
     <div class="b3-grid">
       <div class="b3-panel b3-quality">
         <div class="b3-quality-head">
-          <div><h3 id="b3-quality-title">Quality and cost</h3><p id="b3-scope"></p></div>
+          <div><h3 id="b3-quality-title">Quality and Cost</h3><p id="b3-scope"></p></div>
           <div class="b3-switch" role="group" aria-label="Quality–cost benchmark">
             <button type="button" data-b3-bench="craftbench" aria-pressed="false">CraftBench</button>
             <button type="button" data-b3-bench="figurebench" aria-pressed="true">FigureBench</button>
@@ -31,7 +31,7 @@
         </figure>
         <section class="b3-pilot" aria-labelledby="b3-pilot-title">
           <div class="b3-pilot-head">
-            <h4 id="b3-pilot-title">FigTree revision budgets</h4>
+            <h4 id="b3-pilot-title">FigTree Revision Budgets</h4>
             <span>8 matched tasks · mean score</span>
           </div>
           <div class="b3-pilot-steps">
@@ -42,7 +42,7 @@
         </section>
       </div>
       <figure class="b3-panel b3-cost" aria-labelledby="b3-cost-title">
-        <div class="b3-cost-head"><h3 id="b3-cost-title">Cost per figure</h3><span>Shared 120 tasks · USD</span></div>
+        <div class="b3-cost-head"><h3 id="b3-cost-title">Cost per Figure</h3><span>Shared 120 tasks · USD</span></div>
         <div class="b3-cost-bars" id="b3-cost-bars"></div>
         <div class="b3-cost-summary">
           <strong>≈93%</strong>

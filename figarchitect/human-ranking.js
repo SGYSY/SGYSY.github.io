@@ -17,7 +17,7 @@
 
   mount.innerHTML = `
     <div class="hr-card">
-      <h3>Blinded human evaluation</h3>
+      <h3>Blinded Human Evaluation</h3>
       <p class="hr-protocol">Three blinded reviewers ranked six systems on 120 tasks by suitability for use in a paper.</p>
       <div class="hr-layout">
         <figure class="hr-chart">
