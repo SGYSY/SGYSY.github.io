@@ -1,0 +1,86 @@
+#leaderboard{
+  --lb-ink:#1f2732;
+  --lb-muted:#4f5d6d;
+  --lb-blue:#1e52a0;
+  --lb-line:#d8e0ea;
+  color:var(--lb-ink);
+  margin-bottom:clamp(21px,3.1vw,38px)
+}
+.lb-figure{margin:0}
+.lb-scroll{
+  position:relative;
+  overflow-x:auto;
+  background:#fff;
+  border:1px solid var(--lb-line);
+  border-radius:10px
+}
+.lb-scroll:focus-visible{outline:2px solid var(--lb-blue);outline-offset:3px}
+.lb-scroll table{
+  width:100%;
+  min-width:824px;
+  border-spacing:0;
+  font-size:clamp(13px,1.09vw,15px);
+  line-height:1.33;
+  font-variant-numeric:tabular-nums
+}
+.lb-method-col{width:22%}
+.lb-scroll :is(th,td){
+  padding:10px clamp(9px,1.35vw,20px);
+  text-align:center;
+  white-space:nowrap
+}
+.lb-scroll .lb-method{text-align:left}
+.lb-benchmarks th{
+  background:#f4f7fa;
+  font-weight:740
+}
+.lb-benchmarks .lb-method{
+  vertical-align:middle;
+  border-bottom:1px solid var(--lb-line)
+}
+.lb-benchmarks th:last-child,
+.lb-metrics th:nth-child(5),
+.lb-score-row td:nth-child(6){border-left:1px solid var(--lb-line)}
+.lb-tasks{margin-left:5px;color:var(--lb-muted);font-size:12px;font-weight:520}
+.lb-direction{color:var(--lb-blue)}
+.lb-scroll .lb-metrics th{
+  background:#f9fafc;
+  padding-top:8px;
+  padding-bottom:8px;
+  border-top:1px solid #e5eaf0;
+  border-bottom:1px solid var(--lb-line);
+  font-size:clamp(12px,.99vw,14px);
+  font-weight:640
+}
+.lb-score-row th{font-weight:570}
+.lb-score-row td{color:#344255}
+.lb-scroll .lb-overall{color:var(--lb-blue);font-weight:720}
+.lb-scroll .lb-category th{
+  background:#f8fafc;
+  color:var(--lb-muted);
+  padding-top:6px;
+  padding-bottom:6px;
+  border-top:1px solid var(--lb-line);
+  font-size:12px;
+  font-weight:640;
+  letter-spacing:.01em
+}
+.lb-scroll tbody:first-of-type .lb-category th{border-top:0}
+.lb-scroll .lb-highlight :is(th,td){background:#e6effc;font-weight:730}
+.lb-scroll .lb-highlight .lb-method{color:var(--lb-blue)}
+.lb-method sup{color:var(--lb-blue);margin-left:2px}
+.lb-figure figcaption{
+  margin:10px 0 0;
+  color:var(--lb-muted);
+  font-size:13px;
+  line-height:1.5
+}
+.lb-sr-only{
+  position:absolute;
+  width:1px;
+  height:1px;
+  padding:0;
+  overflow:hidden;
+  clip-path:inset(50%);
+  white-space:nowrap
+}

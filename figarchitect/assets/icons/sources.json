@@ -1,0 +1,21 @@
+{
+  "mascot": {
+    "assets": ["../figarchitect-logo.webp", "../figarchitect-favicon.png"],
+    "source": "FigArchitect Figure 2, archived transparent policy_mascot artwork",
+    "derivation": "Cropped to the alpha bounds and centered on a square transparent canvas"
+  },
+  "paper.svg": {
+    "source": "https://github.com/primer/octicons/blob/main/icons/file-16.svg",
+    "license": "MIT",
+    "role": "Document mark for a direct PDF link"
+  },
+  "github.svg": {
+    "source": "https://github.com/primer/octicons/blob/main/icons/mark-github-16.svg",
+    "license": "MIT",
+    "role": "Code resource"
+  },
+  "hugging-face.svg": {
+    "source": "https://huggingface.co/datasets/huggingface/brand-assets/resolve/main/hf-logo.svg",
+    "role": "Dataset and Models resources"
+  }
+}

@@ -1,0 +1,744 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="FigArchitect turns scientific text into native editable figures using a multimodal agent that plans, draws, and revises a persistent graphical scene.">
+  <link rel="canonical" href="https://sgysy.github.io/figarchitect/">
+  <meta property="og:url" content="https://sgysy.github.io/figarchitect/">
+  <meta property="og:title" content="FigArchitect · Native editable scientific figures">
+  <meta property="og:description" content="See the project film, editable figure gallery, and benchmark results.">
+  <link rel="icon" href="assets/figarchitect-favicon.png?v=5" type="image/png">
+  <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=11">
+  <link rel="stylesheet" href="benchmark-v3.css?v=5">
+  <link rel="stylesheet" href="leaderboard.css?v=6">
+  <link rel="stylesheet" href="human-ranking.css?v=8">
+  <script type="application/json" id="gallery-data">
+[
+  {
+    "id": "joint-audio",
+    "title": "Joint audio modeling",
+    "category": "Academic",
+    "description": "A model diagram for joint audio modeling.",
+    "image": "assets/joint-audio.webp",
+    "svg": "assets/joint-audio.svg",
+    "width": 1400,
+    "height": 768,
+    "hero": true,
+    "thumb": "assets/joint-audio-tile.webp",
+    "video": "assets/assembly/joint-audio.mp4"
+  },
+  {
+    "id": "scene-flow",
+    "title": "Scene-flow diffusion",
+    "category": "Paper",
+    "description": "Conditioning and reverse diffusion steps for scene-flow prediction.",
+    "image": "assets/scene-flow.webp",
+    "svg": "assets/scene-flow.svg",
+    "width": 1400,
+    "height": 940,
+    "hero": false,
+    "thumb": "assets/scene-flow-tile.webp",
+    "video": "assets/assembly/scene-flow.mp4"
+  },
+  {
+    "id": "embodied-ai",
+    "title": "Embodied AI cycle",
+    "category": "Survey",
+    "description": "A survey figure connecting components of embodied AI.",
+    "image": "assets/embodied-ai.webp",
+    "svg": "assets/embodied-ai.svg",
+    "width": 1400,
+    "height": 800,
+    "hero": true,
+    "thumb": "assets/embodied-ai-tile.webp",
+    "video": "assets/assembly/embodied-ai.mp4"
+  },
+  {
+    "id": "data-validation",
+    "title": "Data validation",
+    "category": "Textbook",
+    "description": "A textbook diagram illustrating data validation.",
+    "image": "assets/data-validation.webp",
+    "svg": "assets/data-validation.svg",
+    "width": 1500,
+    "height": 900,
+    "hero": true,
+    "thumb": "assets/data-validation-tile.webp",
+    "video": "assets/assembly/data-validation.mp4"
+  },
+  {
+    "id": "multilingual-translation",
+    "title": "Multilingual translation",
+    "category": "Blog",
+    "description": "A visual explanation of multilingual translation.",
+    "image": "assets/multilingual-translation.webp",
+    "svg": "assets/multilingual-translation.svg",
+    "width": 1400,
+    "height": 810,
+    "hero": false,
+    "thumb": "assets/multilingual-translation-tile.webp",
+    "video": "assets/assembly/multilingual-translation.mp4"
+  },
+  {
+    "id": "slot-radiance",
+    "title": "Slot-guided radiance fields",
+    "category": "Paper",
+    "description": "Objects are followed from the source view through slots and radiance fields to the rendered scene.",
+    "image": "assets/slot-radiance.webp",
+    "svg": "assets/slot-radiance.svg",
+    "width": 1600,
+    "height": 800,
+    "hero": true,
+    "thumb": "assets/slot-radiance-tile.webp",
+    "video": "assets/assembly/slot-radiance.mp4"
+  },
+  {
+    "id": "koopman",
+    "title": "Koopman representations",
+    "category": "Paper",
+    "description": "Three inference schemes for periodic reencoding shown beside the autoencoder.",
+    "image": "assets/koopman.webp",
+    "svg": "assets/koopman.svg",
+    "width": 1400,
+    "height": 820,
+    "hero": false,
+    "thumb": "assets/koopman-tile.webp",
+    "video": "assets/assembly/koopman.mp4"
+  },
+  {
+    "id": "pretraining-corpora",
+    "title": "Pretraining corpora",
+    "category": "Survey",
+    "description": "Eight data classes traced through corpus assembly and foundation model training.",
+    "image": "assets/pretraining-corpora.webp",
+    "svg": "assets/pretraining-corpora.svg",
+    "width": 1400,
+    "height": 630,
+    "hero": false,
+    "thumb": "assets/pretraining-corpora-tile.webp",
+    "video": "assets/assembly/pretraining-corpora.mp4"
+  },
+  {
+    "id": "multimodal-reward",
+    "title": "Multimodal tool retrieval",
+    "category": "Academic",
+    "description": "RaTA-Tool encodes a multimodal request, generates a structured task description, and retrieves a matching external tool.",
+    "image": "assets/multimodal-reward.webp",
+    "svg": "assets/multimodal-reward.svg",
+    "width": 1500,
+    "height": 720,
+    "hero": true,
+    "thumb": "assets/multimodal-reward-tile.webp",
+    "video": "assets/assembly/multimodal-reward.mp4"
+  },
+  {
+    "id": "few-shot-segmentation",
+    "title": "Few-shot segmentation",
+    "category": "Academic",
+    "description": "DINOv2 patch representations, masked matching, and training signals in the FoL++ pipeline.",
+    "image": "assets/few-shot-segmentation.webp",
+    "svg": "assets/few-shot-segmentation.svg",
+    "width": 1400,
+    "height": 780,
+    "hero": false,
+    "thumb": "assets/few-shot-segmentation-tile.webp",
+    "video": "assets/assembly/few-shot-segmentation.mp4"
+  },
+  {
+    "id": "cross-attention-bias",
+    "title": "Cross-attention with class bias",
+    "category": "Academic",
+    "description": "Classes and learned biases are connected to cross-attention weights and the resulting prediction.",
+    "image": "assets/cross-attention-bias.webp",
+    "svg": "assets/cross-attention-bias.svg",
+    "width": 1500,
+    "height": 769,
+    "hero": true,
+    "thumb": "assets/cross-attention-bias-tile.webp",
+    "video": "assets/assembly/cross-attention-bias.mp4"
+  },
+  {
+    "id": "expression-tree",
+    "title": "Mathematical expression trees",
+    "category": "Paper",
+    "description": "A word-problem encoder, expression-tree decoder, and testing pathway for mathematical equation generation.",
+    "image": "assets/expression-tree.webp",
+    "svg": "assets/expression-tree.svg",
+    "width": 1400,
+    "height": 880,
+    "hero": true,
+    "thumb": "assets/expression-tree-tile.webp",
+    "video": "assets/assembly/expression-tree.mp4"
+  },
+  {
+    "id": "persistent-graph-pooling",
+    "title": "Persistent graph pooling",
+    "category": "Paper",
+    "description": "Graph features and a learnable filtration feed persistent homology and graph pooling.",
+    "image": "assets/persistent-graph-pooling.webp",
+    "svg": "assets/persistent-graph-pooling.svg",
+    "width": 1400,
+    "height": 820,
+    "hero": true,
+    "thumb": "assets/persistent-graph-pooling-tile.webp",
+    "video": "assets/assembly/persistent-graph-pooling.mp4"
+  },
+  {
+    "id": "data-geometry",
+    "title": "Data geometry with diffusion",
+    "category": "Paper",
+    "description": "A diagram of layer-wise diffusion updates, readout, and two DIFFormer variants.",
+    "image": "assets/data-geometry.webp",
+    "svg": "assets/data-geometry.svg",
+    "width": 1400,
+    "height": 800,
+    "hero": true,
+    "thumb": "assets/data-geometry-tile.webp",
+    "video": "assets/assembly/data-geometry.mp4"
+  },
+  {
+    "id": "question-answering",
+    "title": "Question-answering taxonomy",
+    "category": "Survey",
+    "description": "The question-answering flow connects query understanding, planning, retrieval, and answer generation.",
+    "image": "assets/question-answering.webp",
+    "svg": "assets/question-answering.svg",
+    "width": 1400,
+    "height": 1000,
+    "hero": true,
+    "thumb": "assets/question-answering-tile.webp",
+    "video": "assets/assembly/question-answering.mp4"
+  },
+  {
+    "id": "human-centric-evaluation",
+    "title": "Human-centric LLM evaluation",
+    "category": "Survey",
+    "description": "A survey visualization of human-centric evaluation dimensions and protocols.",
+    "image": "assets/human-centric-evaluation.webp",
+    "svg": "assets/human-centric-evaluation.svg",
+    "width": 1400,
+    "height": 820,
+    "hero": false,
+    "thumb": "assets/human-centric-evaluation-tile.webp",
+    "video": "assets/assembly/human-centric-evaluation.mp4"
+  },
+  {
+    "id": "agricultural-revolution",
+    "title": "The agricultural revolution",
+    "category": "Textbook",
+    "description": "A timeline and geographic view summarize the rise and spread of agriculture.",
+    "image": "assets/agricultural-revolution.webp",
+    "svg": "assets/assembly/agricultural-revolution.svg",
+    "width": 1400,
+    "height": 800,
+    "hero": true,
+    "thumb": "assets/agricultural-revolution-tile.webp",
+    "video": "assets/assembly/agricultural-revolution.mp4"
+  },
+  {
+    "id": "macroeconomic-goals",
+    "title": "Macroeconomic goals",
+    "category": "Textbook",
+    "description": "Growth, employment, and price stability are presented with small plots and policy flows.",
+    "image": "assets/macroeconomic-goals.webp",
+    "svg": "assets/macroeconomic-goals.svg",
+    "width": 1400,
+    "height": 768,
+    "hero": true,
+    "thumb": "assets/macroeconomic-goals-tile.webp",
+    "video": "assets/assembly/macroeconomic-goals.mp4"
+  },
+  {
+    "id": "alphafold-architecture",
+    "title": "AlphaFold architecture",
+    "category": "Blog",
+    "description": "An illustrated overview of the AlphaFold 3 architecture and information flow.",
+    "image": "assets/alphafold-architecture.webp",
+    "svg": "assets/assembly/alphafold-architecture.svg",
+    "width": 1500,
+    "height": 938,
+    "hero": true,
+    "thumb": "assets/alphafold-architecture-tile.webp",
+    "video": "assets/assembly/alphafold-architecture.mp4"
+  },
+  {
+    "id": "factual-context-validation",
+    "title": "Factual context validation",
+    "category": "Blog",
+    "description": "A workflow and evaluation charts explain context validation and simplification.",
+    "image": "assets/factual-context-validation.webp",
+    "svg": "assets/factual-context-validation.svg",
+    "width": 1500,
+    "height": 980,
+    "hero": false,
+    "thumb": "assets/factual-context-validation-tile.webp",
+    "video": "assets/assembly/factual-context-validation.mp4"
+  }
+]
+  </script>
+  <script type="application/json" id="frontier-data">
+[
+  {
+    "benchmark": "craftbench",
+    "method": "ours_qwen",
+    "score": {
+      "value": 7.3135,
+      "interval": [
+        7.15895,
+        7.468
+      ],
+      "n": 20
+    },
+    "cost": {
+      "value": 0.12038291,
+      "interval": [
+        0.10921485,
+        0.13213859
+      ],
+      "n": 105
+    }
+  },
+  {
+    "benchmark": "craftbench",
+    "method": "ours_deepseek",
+    "score": {
+      "value": 7.09085,
+      "interval": [
+        7.0,
+        7.1999
+      ],
+      "n": 20
+    },
+    "cost": {
+      "value": 0.27333913,
+      "interval": [
+        0.25314088,
+        0.29336748
+      ],
+      "n": 115
+    }
+  },
+  {
+    "benchmark": "craftbench",
+    "method": "astra_direct",
+    "score": {
+      "value": 6.7135,
+      "interval": [
+        6.54985,
+        6.84985
+      ],
+      "n": 20
+    },
+    "cost": {
+      "value": 0.45047168,
+      "interval": [
+        0.42435895,
+        0.47732169
+      ],
+      "n": 120
+    }
+  },
+  {
+    "benchmark": "craftbench",
+    "method": "codex_astra",
+    "score": {
+      "value": 6.95905,
+      "interval": [
+        6.84085,
+        7.0863
+      ],
+      "n": 20
+    },
+    "cost": {
+      "value": 1.83061295,
+      "interval": [
+        1.7304919,
+        1.932772
+      ],
+      "n": 120
+    }
+  },
+  {
+    "benchmark": "craftbench",
+    "method": "qwen_direct",
+    "score": {
+      "value": 6.58165,
+      "interval": [
+        6.40895,
+        6.72255125
+      ],
+      "n": 20
+    },
+    "cost": {
+      "value": 0.00606009,
+      "interval": [
+        0.00572158,
+        0.00638828
+      ],
+      "n": 116
+    }
+  },
+  {
+    "benchmark": "craftbench",
+    "method": "autofigure_edit",
+    "score": {
+      "value": 5.16365,
+      "interval": [
+        4.93185,
+        5.38635
+      ],
+      "n": 20
+    },
+    "cost": {
+      "value": 0.49881429,
+      "interval": null,
+      "n": null
+    }
+  },
+  {
+    "benchmark": "craftbench",
+    "method": "crafter",
+    "score": {
+      "value": 6.33635,
+      "interval": [
+        6.1,
+        6.5501
+      ],
+      "n": 20
+    },
+    "cost": {
+      "value": 2.94491429,
+      "interval": null,
+      "n": null
+    }
+  },
+  {
+    "benchmark": "craftbench",
+    "method": "figtree",
+    "score": {
+      "value": 6.42725,
+      "interval": [
+        6.17724875,
+        6.6636
+      ],
+      "n": 20
+    },
+    "cost": {
+      "value": 0.114,
+      "interval": null,
+      "n": 120
+    }
+  },
+  {
+    "benchmark": "figurebench",
+    "method": "ours_qwen",
+    "score": {
+      "value": 8.55,
+      "interval": [
+        8.367735,
+        8.72834125
+      ],
+      "n": 100
+    },
+    "cost": {
+      "value": 0.12038291,
+      "interval": [
+        0.10921485,
+        0.13213859
+      ],
+      "n": 105
+    }
+  },
+  {
+    "benchmark": "figurebench",
+    "method": "ours_deepseek",
+    "score": {
+      "value": 8.46589,
+      "interval": [
+        8.2812375,
+        8.63885025
+      ],
+      "n": 100
+    },
+    "cost": {
+      "value": 0.27333913,
+      "interval": [
+        0.25314088,
+        0.29336748
+      ],
+      "n": 115
+    }
+  },
+  {
+    "benchmark": "figurebench",
+    "method": "astra_direct",
+    "score": {
+      "value": 8.03031313,
+      "interval": [
+        7.82413056,
+        8.2313947
+      ],
+      "n": 99
+    },
+    "cost": {
+      "value": 0.45047168,
+      "interval": [
+        0.42435895,
+        0.47732169
+      ],
+      "n": 120
+    }
+  },
+  {
+    "benchmark": "figurebench",
+    "method": "codex_astra",
+    "score": {
+      "value": 7.97097,
+      "interval": [
+        7.7588445,
+        8.179821
+      ],
+      "n": 100
+    },
+    "cost": {
+      "value": 1.83061295,
+      "interval": [
+        1.7304919,
+        1.932772
+      ],
+      "n": 120
+    }
+  },
+  {
+    "benchmark": "figurebench",
+    "method": "qwen_direct",
+    "score": {
+      "value": 7.52578125,
+      "interval": [
+        7.32296771,
+        7.72991667
+      ],
+      "n": 96
+    },
+    "cost": {
+      "value": 0.00606009,
+      "interval": [
+        0.00572158,
+        0.00638828
+      ],
+      "n": 116
+    }
+  },
+  {
+    "benchmark": "figurebench",
+    "method": "autofigure_edit",
+    "score": {
+      "value": 5.22028,
+      "interval": [
+        4.98916975,
+        5.45390275
+      ],
+      "n": 100
+    },
+    "cost": {
+      "value": 0.49881429,
+      "interval": null,
+      "n": null
+    }
+  },
+  {
+    "benchmark": "figurebench",
+    "method": "crafter",
+    "score": {
+      "value": 7.08361224,
+      "interval": [
+        6.82083393,
+        7.34399133
+      ],
+      "n": 98
+    },
+    "cost": {
+      "value": 2.94491429,
+      "interval": null,
+      "n": null
+    }
+  },
+  {
+    "benchmark": "figurebench",
+    "method": "figtree",
+    "score": {
+      "value": 5.81125,
+      "interval": [
+        5.521648,
+        6.09192175
+      ],
+      "n": 100
+    },
+    "cost": {
+      "value": 0.114,
+      "interval": null,
+      "n": 120
+    }
+  }
+]
+  </script>
+  <script src="site.js?v=5" defer></script>
+  <script src="leaderboard.js?v=5" defer></script>
+  <script src="benchmark-v3.js?v=5" defer></script>
+  <script src="human-ranking.js?v=8" defer></script>
+  <title>FigArchitect · Native Editable Scientific Figure Generation</title>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="frame masthead-inner">
+      <a class="wordmark" href="#top"><img src="assets/figarchitect-logo.webp?v=5" width="36" height="36" alt=""><span>FigArchitect</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#gallery">Gallery</a>
+        <a href="#film">Film</a>
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+        <a href="#citation">Citation</a>
+      </nav>
+      <span class="nav-paper" aria-disabled="true" title="Paper release pending">Paper <span>Soon</span></span>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="frame hero-grid">
+        <div class="hero-copy">
+          <h1 id="hero-title" aria-label="FigArchitect: Multimodal Agent Policies for Native Editable Scientific Figure Generation"><span>FigArchitect</span><span class="hero-subtitle">Multimodal Agent Policies for Native Editable Scientific Figure Generation</span></h1>
+          <p class="authors"><span>Siyu Yan<sup>2,1,*</sup></span> <span>Yifan Chang<sup>3,1,4,*</sup></span> <span>Jie Zhang<sup>2</sup></span> <span>Shuaiqi Cheng<sup>5</sup></span> <span>Jieying Li<sup>2</sup></span> <span>Kang He<sup>6</sup></span> <span>Kaipeng Zhang<sup>3</sup></span> <span>Bo Zhang<sup>1</sup></span> <span>Song Guo<sup>2,†</sup></span> <span>Yihao Liu<sup>1,†</sup></span></p>
+          <p class="author-notes"><span><sup>*</sup> Equal contribution</span><span><sup>†</sup> Corresponding authors</span></p>
+          <ul class="affiliation-list" aria-label="Author affiliations">
+            <li data-affiliation="1"><sup>1</sup><img src="assets/affiliations/shanghai-ai-lab.webp?v=4" alt="Shanghai AI Laboratory"></li>
+            <li data-affiliation="2"><sup>2</sup><img src="assets/affiliations/hkust.webp?v=4" alt="The Hong Kong University of Science and Technology"></li>
+            <li data-affiliation="3"><sup>3</sup><img src="assets/affiliations/sii.webp?v=4" alt="Shanghai Innovation Institute"></li>
+            <li data-affiliation="4"><sup>4</sup><img src="assets/affiliations/ustc.webp?v=4" alt="University of Science and Technology of China"></li>
+            <li data-affiliation="5"><sup>5</sup><img src="assets/affiliations/hkust-gz.webp?v=4" alt="The Hong Kong University of Science and Technology (Guangzhou)"></li>
+            <li data-affiliation="6"><sup>6</sup><img src="assets/affiliations/whu.webp?v=4" alt="Wuhan University"></li>
+          </ul>
+          <div class="hero-actions" aria-label="Project resources">
+            <button type="button" class="resource-button" disabled aria-label="Paper, release pending"><img src="assets/icons/paper.svg" width="18" height="18" alt="">Paper</button>
+            <button type="button" class="resource-button" disabled aria-label="Code, link pending"><img src="assets/icons/github.svg" width="18" height="18" alt="">Code</button>
+            <button type="button" class="resource-button" disabled aria-label="Dataset, link pending"><img src="assets/icons/hugging-face.svg" width="19" height="19" alt="">Dataset</button>
+            <button type="button" class="resource-button" disabled aria-label="Models, link pending"><img src="assets/icons/hugging-face.svg" width="19" height="19" alt="">Models</button>
+          </div>
+        </div>
+        <figure class="hero-art" aria-label="Animated collection of delivered FigArchitect figures">
+          <div class="figure-cloud" id="figure-cloud">
+            <div class="cloud-guides" aria-hidden="true"></div>
+            <div class="cloud-tiles" id="cloud-tiles"></div>
+          </div>
+        </figure>
+      </div>
+      <aside class="frame hero-outcomes" aria-label="Main results compared with Codex–Astra">
+        <div class="outcome-cost">
+          <h2><strong>≈93%</strong> <span>lower API cost</span></h2>
+          <p><b>$0.121</b> for FigArchitect and <b>$1.852</b> for Codex–Astra per figure</p>
+        </div>
+        <dl class="outcome-scores">
+          <div>
+            <dt>CraftBench Overall</dt>
+            <dd><strong>7.168</strong> <span>+0.410 vs Codex–Astra</span></dd>
+          </div>
+          <div>
+            <dt>FigureBench Overall</dt>
+            <dd><strong>8.468</strong> <span>+0.508 vs Codex–Astra</span></dd>
+          </div>
+        </dl>
+      </aside>
+    </section>
+
+    <section class="section gallery-section" id="gallery" aria-labelledby="gallery-title">
+      <div class="frame section-heading section-heading--action">
+        <h2 id="gallery-title">Native editable figures</h2>
+        <button type="button" class="section-action motion-control" id="gallery-motion" aria-label="Pause gallery motion" aria-pressed="false" title="Pause gallery motion">
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
+      <div id="gallery-strips" class="gallery-strips frame" aria-label="Generated figure examples"></div>
+      <noscript><p class="frame">The paper showcases FigArchitect’s output examples.</p></noscript>
+    </section>
+
+    <section class="section film-section" id="film" aria-labelledby="film-title">
+      <div class="frame">
+        <div class="section-heading">
+          <h2 id="film-title">From text to editable SVG</h2>
+        </div>
+        <figure class="film">
+          <div class="film-screen">
+            <video id="trailer" controls playsinline preload="metadata" poster="assets/trailer-poster.webp?v=9-gallery" aria-label="FigArchitect project film">
+              <source src="assets/figarchitect-trailer.mp4?v=9-gallery" type="video/mp4">
+              <track kind="captions" src="assets/figarchitect-trailer.vtt?v=9-gallery" srclang="en" label="English">
+              Your browser does not support inline video. <a href="assets/figarchitect-trailer.mp4?v=9-gallery">Download the film</a>.
+            </video>
+          </div>
+          <figcaption><a href="assets/figarchitect-trailer.mp4?v=9-gallery" download>Download MP4</a><span id="film-duration">0:36</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section frame" id="method" aria-labelledby="method-title">
+      <div class="section-heading">
+        <h2 id="method-title">The FigArchitect harness</h2>
+      </div>
+      <div class="method-layout">
+        <ol class="method-steps" aria-label="Construction phases">
+          <li>
+            <span class="step-number" aria-hidden="true">1</span>
+            <div><h3>Plan</h3><p>Map the scientific brief to regions, components, and relationships.</p></div>
+          </li>
+          <li>
+            <span class="step-number" aria-hidden="true">2</span>
+            <div><h3>Build</h3><p>Create editable objects with drawing, plotting, and asset tools.</p></div>
+          </li>
+          <li>
+            <span class="step-number" aria-hidden="true">3</span>
+            <div><h3>Revise</h3><p>Render, verify, and repair specific parts of the scene.</p></div>
+          </li>
+        </ol>
+        <figure class="harness-diagram">
+          <img src="assets/harness-refined-dashed.png" width="1731" height="908" alt="Scientific inputs form a hierarchical contract. A multimodal policy calls drawing and repair tools, commits edits to a persistent scene, and receives localized feedback from rendering and verification. The scene exports an editable SVG." loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section class="section results-section" id="results" aria-labelledby="results-title">
+      <div class="frame">
+        <div class="section-heading">
+          <h2 id="results-title">Benchmark results</h2>
+        </div>
+        <div id="leaderboard"></div>
+        <div id="benchmark-v3"></div>
+        <section id="human-evaluation" aria-label="Blinded human evaluation"></section>
+      </div>
+    </section>
+
+    <section class="section frame citation" id="citation" aria-labelledby="citation-title">
+      <div class="section-heading section-heading--action">
+        <h2 id="citation-title">Citation</h2>
+        <button class="section-action button button-outline" type="button" id="copy-citation">Copy BibTeX</button>
+      </div>
+      <pre tabindex="0"><code id="bibtex">@misc{yan2026figarchitect,
+  title  = {FigArchitect: Multimodal Agent Policies for Native Editable Scientific Figure Generation},
+  author = {Yan, Siyu and Chang, Yifan and Zhang, Jie and Cheng, Shuaiqi and Li, Jieying and
+            He, Kang and Zhang, Kaipeng and Zhang, Bo and Guo, Song and Liu, Yihao},
+  year   = {2026},
+  note   = {Preprint}
+}</code></pre>
+      <span class="sr-only" id="citation-status" role="status"></span>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="frame"><a class="wordmark" href="#top"><img src="assets/figarchitect-logo.webp?v=5" alt="" width="24" height="24">FigArchitect</a><a href="#top">Back to top</a></div>
+  </footer>
+
+</body>
+</html>

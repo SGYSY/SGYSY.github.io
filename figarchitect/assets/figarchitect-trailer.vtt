@@ -1,0 +1,24 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.000
+[Soft instrumental music]
+A scientific brief describes joint audio modeling and its two prediction losses.
+
+00:00:05.000 --> 00:00:08.500
+The layout maps inputs, a shared encoder, two prediction branches,
+and a joint loss to regions on one canvas.
+
+00:00:08.500 --> 00:00:18.200
+An illustrated construction sequence builds native objects from the original figure.
+Connectors follow the SVG paths between model stages, the loss, and the encoder.
+
+00:00:18.200 --> 00:00:23.900
+A highlighted inspection follows the connection from the joint loss
+back to the encoder on the same canvas.
+
+00:00:23.900 --> 00:00:30.000
+The construction example ends on the original editable FigArchitect SVG.
+
+00:00:30.000 --> 00:00:36.000
+Eight archived FigArchitect figures appear in a gallery, including model
+architectures, scientific workflows, and explanatory diagrams.

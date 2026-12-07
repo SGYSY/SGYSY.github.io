@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1,
+    "name": "Shanghai AI Laboratory",
+    "image": "assets/affiliations/shanghai-ai-lab.webp",
+    "width": 640,
+    "height": 70,
+    "official_page": "https://www.shlab.org.cn/",
+    "asset_source": "Full bilingual logo_lab.png in the supplied Shanghai AI Laboratory arXiv LaTeX template"
+  },
+  {
+    "id": 2,
+    "name": "The Hong Kong University of Science and Technology",
+    "image": "assets/affiliations/hkust.webp",
+    "width": 640,
+    "height": 121,
+    "official_page": "https://brand.hkust.edu.hk/",
+    "asset_source": "https://brand.hkust.edu.hk/sites/default/files/bm_folder/HKUST_Brand_guideline.pdf#page=35",
+    "asset_variant": "Standard University Combination Logo, bilingual Horizontal-01, printed p. 32"
+  },
+  {
+    "id": 3,
+    "name": "Shanghai Innovation Institute",
+    "image": "assets/affiliations/sii.webp",
+    "width": 600,
+    "height": 168,
+    "official_page": "https://www.sii.edu.cn/",
+    "asset_source": "https://www.sii.edu.cn/_upload/tpl/00/09/9/template9/images/logo.svg"
+  },
+  {
+    "id": 4,
+    "name": "University of Science and Technology of China",
+    "image": "assets/affiliations/ustc.webp",
+    "width": 467,
+    "height": 89,
+    "official_page": "https://www.ustc.edu.cn/",
+    "asset_source": "https://www.ustc.edu.cn/images/zkdlogo.png"
+  },
+  {
+    "id": 5,
+    "name": "The Hong Kong University of Science and Technology (Guangzhou)",
+    "image": "assets/affiliations/hkust-gz.webp",
+    "width": 565,
+    "height": 108,
+    "official_page": "https://www.hkust-gz.edu.cn/en/",
+    "asset_source": "https://www.hkust-gz.edu.cn/wp-content/themes/hkust-gz-official-0827/images/logo-e-blue-2x.png"
+  },
+  {
+    "id": 6,
+    "name": "Wuhan University",
+    "image": "assets/affiliations/whu.webp",
+    "width": 572,
+    "height": 180,
+    "official_page": "https://www.whu.edu.cn/xxgk/wdbs.htm",
+    "asset_source": "https://www.whu.edu.cn/new2024/wdbsxz/xiaobiaozuhe.zip",
+    "asset_variant": "03-校标组合/02-png/3.1.1-校标组合-校徽与中英文-横向-标准版.png"
+  }
+]
