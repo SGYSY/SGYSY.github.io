@@ -116,6 +116,8 @@ sup{font-size:.66em;color:var(--blue);font-weight:700}
 .figure-cloud{
   --mx:0px;
   --my:0px;
+  --cloud-duration:540ms;
+  --cloud-move:var(--cloud-duration) cubic-bezier(.22,.76,.24,1);
   position:relative;width:100%;aspect-ratio:1.39;isolation:isolate;
 }
 .cloud-guides{
@@ -131,26 +133,30 @@ sup{font-size:.66em;color:var(--blue);font-weight:700}
 .cloud-tiles{position:absolute;inset:0;transform:translate(var(--mx),var(--my));transition:transform .32s ease-out}
 .cloud-tile{
   position:absolute;left:var(--x);top:var(--y);width:var(--w);z-index:var(--layer);
-  padding:5px 5px 3px;overflow:hidden;
+  padding:5px 5px 3px;overflow:hidden;appearance:none;color:var(--ink);text-align:left;
   border:1px solid #d7e0ee;border-radius:8px;background:#fff;box-shadow:0 7px 19px #203d6428;
   transform:rotate(var(--angle));transform-origin:var(--origin);
-  transition:transform .28s cubic-bezier(.22,.68,.22,1),box-shadow .28s,opacity .28s,filter .28s,border-color .28s;
+  transition:left var(--cloud-move),top var(--cloud-move),width var(--cloud-move),
+    padding var(--cloud-move),transform var(--cloud-move),transform-origin var(--cloud-move),
+    box-shadow .28s,opacity .28s,filter .28s,border-color .28s;
   animation:drift-figure 3.6s ease-in-out;
 }
-.cloud-tile img{width:100%;aspect-ratio:1.66;object-fit:contain;border-radius:4px}
-.cloud-tile span{display:block;padding:2px 2px 0;font-size:clamp(9px,.93vw,12px);font-weight:650;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
-.cloud-featured{padding:8px 8px 5px;border:1px solid #c9d7eb;box-shadow:0 14px 28px #27497834}
+.cloud-tile img{width:100%;aspect-ratio:1.66;object-fit:contain;border-radius:4px;transition:aspect-ratio var(--cloud-move)}
+.cloud-tile span{display:block;padding:2px 2px 0;font-size:clamp(9px,.93vw,12px);font-weight:650;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;transition:font-size var(--cloud-move),padding var(--cloud-move)}
+.cloud-featured{padding:8px 8px 5px;border-color:#c9d7eb;box-shadow:0 14px 28px #27497834}
 .cloud-featured img{aspect-ratio:1.8}
 .cloud-featured span{font-size:clamp(11px,1.1vw,15px);padding:3px 3px 0}
 .cloud-background{opacity:.5;filter:saturate(.75)}
+.cloud-returning{animation:cloud-return-layer var(--cloud-duration) steps(1,end)}
+.cloud-tile:focus-visible{z-index:10}
 @keyframes drift-figure{0%,100%{translate:0 0}48%{translate:0 -8px}}
+@keyframes cloud-return-layer{from{z-index:8}to{z-index:var(--layer)}}
 @media(hover:hover) and (pointer:fine){
-  .cloud-tile:hover{
-    z-index:12;opacity:1;filter:none;border-color:#75a0ed;
-    transform:translateY(-7px) rotate(0) scale(1.21);box-shadow:0 14px 28px #3050863a;
+  .cloud-tile:hover{border-color:#75a0ed}
+  .cloud-tile:not(.cloud-featured):hover{
+    z-index:8;opacity:1;filter:none;
+    transform:translateY(-5px) rotate(var(--angle)) scale(1.08);box-shadow:0 14px 28px #3050863a;
   }
-  .cloud-featured:hover{transform:translateY(-7px) rotate(0) scale(1.09)}
-  .cloud-tiles:has(.cloud-tile:hover) .cloud-tile:not(:hover){opacity:.70;filter:saturate(.85)}
 }
 
 .section{padding-block:clamp(60px,7.4vw,107px)}
@@ -299,7 +305,7 @@ sup{font-size:.66em;color:var(--blue);font-weight:700}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
-  .cloud-tile:hover,.cloud-featured:hover{transform:rotate(var(--angle))}
+  .cloud-tile:not(.cloud-featured):hover{transform:rotate(var(--angle))}
   .gallery-row{mask-image:none}
   .gallery-track{display:block;width:auto}
   .gallery-group{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,146px),1fr));padding:0}

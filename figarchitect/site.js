@@ -135,7 +135,7 @@ const cloudLayout = [
   {x: 52, y: 10, w: 24, angle: 6, layer: 2},
   {x: 76, y: 18, w: 23, angle: 11, layer: 2},
   {x: 1, y: 53, w: 28, angle: -8, layer: 4},
-  {x: 23, y: 31, w: 54, angle: -2, layer: 7, featured: true},
+  {x: 23, y: 31, w: 54, angle: -2, layer: 9, featured: true},
   {x: 76, y: 46, w: 23, angle: 7, layer: 4},
   {x: 12, y: 77, w: 24, angle: -5, layer: 4},
   {x: 37, y: 74, w: 27, angle: 3, layer: 5},
@@ -147,20 +147,43 @@ const featuredFigure = gallery.find(example => example.id === "slot-radiance") |
 const prioritized = gallery.filter(example => example.hero && example !== featuredFigure);
 const remaining = gallery.filter(example => !example.hero && example !== featuredFigure);
 const cloudExamples = [...prioritized, ...remaining];
-let cloudIndex = 0;
-for (const slot of cloudLayout) {
-  const example = slot.featured ? featuredFigure : cloudExamples[cloudIndex++];
-  if (!example) continue;
-  const tile = document.createElement("div");
-  tile.className = "cloud-tile";
-  if (slot.featured) tile.classList.add("cloud-featured");
-  if (slot.background) tile.classList.add("cloud-background");
+const centerSlot = cloudLayout.find(slot => slot.featured);
+const cloudSlots = new Map();
+let centerTile;
+
+function placeCloudTile(tile, slot) {
+  cloudSlots.set(tile, slot);
+  tile.classList.toggle("cloud-featured", Boolean(slot.featured));
+  tile.classList.toggle("cloud-background", Boolean(slot.background));
+  tile.setAttribute("aria-pressed", String(Boolean(slot.featured)));
   tile.style.setProperty("--x", slot.x + "%");
   tile.style.setProperty("--y", slot.y + "%");
   tile.style.setProperty("--w", slot.w + "%");
   tile.style.setProperty("--angle", slot.angle + "deg");
   tile.style.setProperty("--layer", slot.layer);
   tile.style.setProperty("--origin", slot.x < 16 ? "left" : slot.x > 58 ? "right" : "center");
+}
+
+function featureCloudTile(tile) {
+  if (tile === centerTile) return;
+  centerTile.classList.toggle("cloud-returning", !reducedMotion.matches);
+  tile.classList.remove("cloud-returning");
+  placeCloudTile(centerTile, cloudSlots.get(tile));
+  placeCloudTile(tile, centerSlot);
+  centerTile = tile;
+}
+
+let cloudIndex = 0;
+for (const slot of cloudLayout) {
+  const example = slot.featured ? featuredFigure : cloudExamples[cloudIndex++];
+  if (!example) continue;
+  const tile = document.createElement("button");
+  tile.type = "button";
+  tile.className = "cloud-tile";
+  tile.setAttribute("aria-label", example.title);
+  tile.title = example.title;
+  placeCloudTile(tile, slot);
+  if (slot.featured) centerTile = tile;
   const image = document.createElement("img");
   image.src = example.thumb || example.image;
   image.alt = "";
@@ -168,8 +191,14 @@ for (const slot of cloudLayout) {
   const label = document.createElement("span");
   label.textContent = example.title;
   tile.append(image, label);
+  tile.addEventListener("click", () => featureCloudTile(tile));
   cloudTiles.append(tile);
 }
+function finishCloudReturn(event) {
+  if (event.animationName === "cloud-return-layer") event.target.classList.remove("cloud-returning");
+}
+cloudTiles.addEventListener("animationend", finishCloudReturn);
+cloudTiles.addEventListener("animationcancel", finishCloudReturn);
 cloud.addEventListener("pointermove", event => {
   if (event.pointerType !== "mouse" || reducedMotion.matches) return;
   const box = cloud.getBoundingClientRect();
