@@ -27,7 +27,7 @@
         </div>
         <figure aria-labelledby="b3-quality-title">
           <div id="b3-plot" class="b3-plot" role="group"></div>
-          <figcaption>Costs use all 120 shared tasks. Whiskers show 95% bootstrap intervals where available.</figcaption>
+          <figcaption>Quality uses the shared 120-task subset. Whiskers show 95% bootstrap intervals where available.</figcaption>
         </figure>
         <section class="b3-pilot" aria-labelledby="b3-pilot-title">
           <div class="b3-pilot-head">
@@ -42,13 +42,13 @@
         </section>
       </div>
       <figure class="b3-panel b3-cost" aria-labelledby="b3-cost-title">
-        <div class="b3-cost-head"><h3 id="b3-cost-title">Cost per Figure</h3><span>Shared 120 tasks · USD</span></div>
+        <div class="b3-cost-head"><h3 id="b3-cost-title">Cost per Figure</h3><span>Generation API · USD</span></div>
         <div class="b3-cost-bars" id="b3-cost-bars"></div>
         <div class="b3-cost-summary">
           <strong>≈93%</strong>
           <span>lower cost than Codex–Astra<br><small>$0.121 vs $1.852 per figure · full evaluation</small></span>
         </div>
-        <figcaption>Estimated model API cost. External evaluation is excluded.</figcaption>
+        <figcaption>FigTree’s estimate uses its original one-round run of 120 outputs. Crafter and AutoFigure-Edit use configuration estimates.</figcaption>
       </figure>
     </div>`;
 
@@ -228,7 +228,7 @@
     }
 
     const benchName = isCraft ? "CraftBench" : "FigureBench";
-    scope.textContent = (isCraft ? "20" : "100") + " " + benchName + " tasks";
+    scope.textContent = (isCraft ? "20" : "100") + " shared " + benchName + " tasks";
     plot.setAttribute("aria-label", benchName + ", Overall against log-scale cost per figure");
     axis.append(tooltip);
     plot.replaceChildren(axis, node("span", "b3-axis-title b3-axis-cost", "Estimated API cost per figure (log scale)"),
