@@ -1,13 +1,3 @@
-const trailer = document.querySelector("#trailer");
-const filmDuration = document.querySelector("#film-duration");
-
-trailer.addEventListener("loadedmetadata", () => {
-  if (Number.isFinite(trailer.duration)) {
-    const totalSeconds = Math.round(trailer.duration);
-    const seconds = String(totalSeconds % 60).padStart(2, "0");
-    filmDuration.textContent = Math.floor(totalSeconds / 60) + ":" + seconds;
-  }
-});
 const gallery = JSON.parse(document.querySelector("#gallery-data").textContent);
 const galleryStrips = document.querySelector("#gallery-strips");
 const motionControl = document.querySelector("#gallery-motion");
@@ -233,3 +223,35 @@ copyCitation.addEventListener("click", async () => {
     copyCitation.textContent = "Copy BibTeX";
   }, 2000);
 });
+
+function initOpening() {
+  const video = document.querySelector('#opening-video');
+  const button = document.querySelector('.playback');
+  let enabled = !reducedMotion.matches;
+  let visible = false;
+  const update = () => {
+    button.classList.toggle('playing', !video.paused);
+    button.setAttribute('aria-label', video.paused ? 'Play video' : 'Pause video');
+  };
+  function sync() {
+    if (enabled && visible && !document.hidden) video.play().catch(update);
+    else video.pause();
+  }
+  video.addEventListener('play', update);
+  video.addEventListener('pause', update);
+  button.hidden = false;
+  button.addEventListener('click', () => {
+    enabled = video.paused;
+    sync();
+  });
+  reducedMotion.addEventListener('change', () => {
+    enabled = !reducedMotion.matches;
+    sync();
+  });
+  document.addEventListener('visibilitychange', sync);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.intersectionRatio >= 0.01;
+    sync();
+  }, {threshold: 0.01}).observe(video);
+}
+initOpening();

@@ -208,11 +208,7 @@ sup{font-size:.66em;color:var(--blue);font-weight:700}
 .gallery-preview.assembly-visible>img{visibility:hidden}
 .gallery-card h3{font-size:12px;line-height:1.4;font-weight:640;color:#455264;padding:7px 9px;border-top:1px solid #eff2f6;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
-.film-section{background:#f6f8fc;border-block:1px solid var(--line)}
-.film{width:100%}
-.film-screen{padding:4px;border:1px solid #d2dbeb;border-radius:12px;background:#fff;box-shadow:0 12px 32px #20345515}
-.film video{width:100%;aspect-ratio:16/9;background:#f2f6ff;border-radius:8px;object-fit:contain}
-.film figcaption{margin-top:12px;font-size:14px;color:var(--muted);text-align:right}
+
 #method{padding-block:clamp(34px,4.0vw,60px)}
 .method-layout{
   display:grid;grid-template-columns:minmax(0,.55fr) minmax(0,1fr);
@@ -312,3 +308,36 @@ sup{font-size:.66em;color:var(--blue);font-weight:700}
   .gallery-group.gallery-repeat{display:none}
   .gallery-card{width:auto}
 }
+
+.opening{
+  position:relative;height:100vh;height:100svh;overflow:hidden;
+  background:linear-gradient(155deg,#f8f8f6 20%,#f1f3ff 70%,#dbe4ff);
+}
+.opening video{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:contain;
+  mask-image:linear-gradient(to bottom,transparent,black 4%,black 96%,transparent);
+}
+@media(min-aspect-ratio: 16/9){
+  .opening video{mask-image:linear-gradient(to right,transparent,black 4%,black 96%,transparent)}
+}
+@media(min-aspect-ratio: 5/3) and (max-aspect-ratio: 15/8){
+  .opening video{object-fit:cover;mask-image:none}
+}
+@media(max-aspect-ratio: 5/3){
+  .opening video{height:56.25vw;top:50%;transform:translateY(-50%)}
+}
+@media(min-aspect-ratio: 15/8){
+  .opening video{width:177.7778svh;left:50%;transform:translateX(-50%)}
+}
+.opening :is(.explore,.playback){
+  position:absolute;bottom:max(16px,env(safe-area-inset-bottom));height:44px;
+  display:flex;align-items:center;justify-content:center;gap:10px;border-radius:24px;
+  border:1px solid #1022511c;background:#ffffffda;color:#182543;backdrop-filter:blur(12px);
+  font-size:14px;font-weight:540;text-decoration:none;transition:background .2s;
+}
+.opening :is(.explore,.playback):hover{background:white;color:var(--blue)}
+.explore{left:50%;transform:translateX(-50%);padding:0 19px;white-space:nowrap}
+.playback{right:clamp(16px,2.5vw,42px);width:44px}
+.playback.playing .play-icon,.playback:not(.playing) .pause-icon{display:none}
+#project{scroll-margin-top:-82px}
+@media(max-width:790px){#project{scroll-margin-top:-105px}}
