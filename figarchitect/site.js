@@ -224,34 +224,169 @@ copyCitation.addEventListener("click", async () => {
   }, 2000);
 });
 
-function initOpening() {
-  const video = document.querySelector('#opening-video');
-  const button = document.querySelector('.playback');
-  let enabled = !reducedMotion.matches;
-  let visible = false;
-  const update = () => {
-    button.classList.toggle('playing', !video.paused);
-    button.setAttribute('aria-label', video.paused ? 'Play video' : 'Pause video');
-  };
-  function sync() {
-    if (enabled && visible && !document.hidden) video.play().catch(update);
-    else video.pause();
+function initShowcase() {
+  const root = document.querySelector('.opening');
+  const stage = root.querySelector('.showcase');
+  const panels = [...stage.querySelectorAll('.panel')];
+  const dots = [...root.querySelectorAll('.slide-dots button')];
+  const [back, next] = root.querySelectorAll('.step');
+  const feature = stage.querySelector('.feature');
+  const video = feature.querySelector('video');
+  const play = feature.querySelector('.playback');
+  const cover = feature.querySelector('.feature-cover');
+  const learn = cover.querySelector('a');
+  const mosaic = stage.querySelector('.mosaic');
+  for (const i of [6,2,16,14,3,11,7,0,1,9,4,12,10,8,15,13,18,19,17,5]) {
+    const image = new Image();
+    image.alt = '';
+    image.decoding = 'async';
+    image.src = gallery[i].thumb;
+    mosaic.append(image);
   }
-  video.addEventListener('play', update);
-  video.addEventListener('pause', update);
-  button.hidden = false;
-  button.addEventListener('click', () => {
-    enabled = video.paused;
+  // Converging contour lines on the cost slide.
+  const stream = stage.querySelector('.stream');
+  const contours = [];
+  for(let i=0; i<104; i++) {
+    const u = i / 103;
+    const start = 15 + 850*u;
+    const end = 28 + 63*u;
+    const y = 1300 - 310*u;
+    contours.push('<path d="M-20 '+start+' C390 '+y+' 610 '+(1190 - 140*u)+' 1000 '+(770+100*u)+' S1320 '+(104-140*u)+' 1640 '+end+'" fill="none" stroke="hsl('+(9+24*u)+' 100% '+(44+17*u)+'%)" stroke-opacity="'+(.52+.27*Math.sin(i/14))+'" stroke-width="1.7"/>');
+  }
+  stream.innerHTML = contours.join('');
+
+  let current = 1, inView = false, timer;
+  let mode = 'cover';
+  let userPaused = false;
+  const active = () => current === 1 && inView && !document.hidden;
+
+  function reflect() {
+    const playing = !video.paused && !video.ended;
+    play.classList.toggle('playing',playing);
+    play.setAttribute('aria-label',playing ? 'Pause demo' : mode === 'cover' ? 'Play demo' : 'Resume demo');
+  }
+  function showCover() {
+    video.pause();
+    feature.classList.remove('show-video');
+    cover.inert = current !== 1;
+    mode = 'cover';
+    reflect();
+  }
+  function startDemo() {
+    if (!active()) return;
+    clearTimeout(timer);
+    if (mode === 'cover') video.currentTime = 0;
+    mode = 'demo';
+    userPaused = false;
+    video.play().catch(error => {
+      if (error.name !== 'AbortError') {
+        userPaused = true;
+        showCover();
+      }
+    });
+  }
+  function sync() {
+    clearTimeout(timer);
+    if (!active()) { video.pause(); return; }
+    if (userPaused) return;
+    if (mode === 'demo') {
+      if (video.paused) startDemo();
+    } else if (!reducedMotion.matches && document.activeElement !== learn) {
+      timer = setTimeout(startDemo, 6000);
+    }
+  }
+  video.addEventListener('playing', () => {
+    if (!active() || mode !== 'demo') { video.pause(); return; }
+    feature.classList.add('show-video');
+    cover.inert = true;
+    reflect();
+  });
+  video.addEventListener('pause', reflect);
+  video.addEventListener('ended', () => {
+    showCover();
     sync();
   });
-  reducedMotion.addEventListener('change', () => {
-    enabled = !reducedMotion.matches;
-    sync();
+  video.addEventListener('error', () => {
+    userPaused = true;
+    showCover();
+    play.hidden = true;
   });
-  document.addEventListener('visibilitychange', sync);
+  play.hidden = !!video.error;
+  play.addEventListener('click', () => {
+    if (video.paused) startDemo();
+    else { userPaused = true; video.pause(); }
+  });
+  learn.addEventListener('focus',sync);
+  learn.addEventListener('blur',sync);
+  learn.addEventListener('mouseenter',() => clearTimeout(timer));
+  learn.addEventListener('mouseleave',sync);
+  document.addEventListener('visibilitychange',sync);
+  reducedMotion.addEventListener('change',() => { showCover(); sync(); });
   new IntersectionObserver(([entry]) => {
-    visible = entry.intersectionRatio >= 0.01;
+    inView = entry.intersectionRatio >= .3;
     sync();
-  }, {threshold: 0.01}).observe(video);
+  },{threshold:.3}).observe(stage);
+
+  function select(index) {
+    index = (index + panels.length) % panels.length;
+    if (current === index) return;
+    current = index;
+    userPaused = false;
+    showCover();
+    panels.forEach((panel,i) => {
+      const pos = (i - current + 4) % 3 - 1;
+      const wrapping = Math.abs(pos - Number(panel.dataset.pos)) === 2;
+      panel.classList.toggle('wrap',wrapping);
+      panel.dataset.pos = pos;
+      panel.setAttribute('aria-hidden',String(pos !== 0));
+      panel.querySelector('.panel-copy').inert = pos !== 0;
+      if (pos === 0) dots[i].setAttribute('aria-current','true');
+      else dots[i].removeAttribute('aria-current');
+    });
+    play.inert = current !== 1;
+    sync();
+  }
+  back.addEventListener('click',() => select(current-1));
+  next.addEventListener('click',() => select(current+1));
+  dots.forEach((dot,i) => dot.addEventListener('click',() => select(i)));
+  panels.forEach((panel,i) => panel.addEventListener('click',() => {
+    if (i !== current) select(i);
+  }));
+  root.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    e.preventDefault();
+    select(current + (e.key === 'ArrowLeft' ? -1 : 1));
+    dots[current].focus({preventScroll:true});
+  });
+  let press = null;
+  stage.addEventListener('pointerdown', e => {
+    if (e.isPrimary && e.button === 0 && !e.target.closest('button,a')) press = {x:e.clientX,y:e.clientY};
+  });
+  stage.addEventListener('pointercancel', () => press = null);
+  stage.addEventListener('pointerup', e => {
+    if (!press) return;
+    const delta = e.clientX - press.x, dy = e.clientY - press.y;
+    press = null;
+    if (Math.abs(delta) > Math.max(38,Math.abs(dy)*1.5)) {
+      select(current + (delta < 0 ? 1 : -1));
+      const suppress = ev => {ev.preventDefault();ev.stopImmediatePropagation()};
+      stage.addEventListener('click',suppress,{once:true,capture:true});
+      setTimeout(() => stage.removeEventListener('click',suppress,true),260);
+    }
+  });
+  stage.addEventListener('dragstart', e => e.preventDefault());
+
+  const links = [...document.querySelectorAll('.masthead nav a')];
+  const sections = links.map(link => document.querySelector(link.hash));
+  function markSection() {
+    let index = sections.findLastIndex(element => element.getBoundingClientRect().top <= 125);
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 3) index = sections.length - 1;
+    links.forEach((link, i) => {
+      if (i === Math.max(0,index)) link.setAttribute('aria-current','location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+  window.addEventListener('scroll',markSection,{passive:true});
+  markSection();
 }
-initOpening();
+initShowcase();

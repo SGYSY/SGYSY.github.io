@@ -12,7 +12,8 @@
   <meta property="og:description" content="See the project film, editable figure gallery, and benchmark results.">
   <link rel="icon" href="assets/figarchitect-favicon.png?v=5" type="image/png">
   <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=14">
+  <link rel="preload" as="image" href="assets/optics.jpg">
+  <link rel="stylesheet" href="styles.css?v=15">
   <link rel="stylesheet" href="benchmark-v3.css?v=5">
   <link rel="stylesheet" href="leaderboard.css?v=6">
   <link rel="stylesheet" href="human-ranking.css?v=8">
@@ -586,7 +587,7 @@
   }
 ]
   </script>
-  <script src="site.js?v=7" defer></script>
+  <script src="site.js?v=8" defer></script>
   <script src="leaderboard.js?v=6" defer></script>
   <script src="benchmark-v3.js?v=7" defer></script>
   <script src="human-ranking.js?v=9" defer></script>
@@ -594,31 +595,73 @@
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
-  <section class="opening" id="film" aria-label="FigArchitect demo">
-    <video id="opening-video" muted loop playsinline preload="metadata" poster="assets/FigArchitect-Hero.webp"
-      aria-label="FigArchitect turns a description of an audio encoder into an editable diagram. A single dashed arrow changes to a solid orange arrow."
-      src="assets/FigArchitect-Hero.mp4"></video>
-    <a class="explore" href="#project">Explore project
-      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M10 2v15m-6-6 6 6 6-6"/></svg>
-    </a>
-    <button class="playback" type="button" aria-controls="opening-video" aria-label="Play video" hidden>
-      <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path class="play-icon" d="M4 2L16 9 4 16Z"/><path class="pause-icon" d="M4 3h3.5v12H4zM11 3h3.5v12H11z"/></svg>
-    </button>
-  </section>
-  <header class="masthead" id="project">
+  <header class="masthead">
     <div class="frame masthead-inner">
-      <a class="wordmark" href="#top"><img src="assets/figarchitect-logo.webp?v=5" width="36" height="36" alt=""><span>FigArchitect</span></a>
+      <a class="wordmark" href="#top"><img src="assets/figarchitect-wordmark.webp" width="144" height="28" alt="FigArchitect"></a>
       <nav aria-label="Main navigation">
+        <a href="#top" aria-current="location">Home</a>
         <a href="#gallery">Examples</a>
         <a href="#method">Method</a>
         <a href="#results">Benchmarks</a>
         <a href="#citation">Citation</a>
       </nav>
+      <div class="mast-links">
+        <a href="https://arxiv.org/pdf/2612.16979" target="_blank" rel="noopener">Paper</a>
+        <a href="https://github.com/SGYSY/FigArchitect">Code</a>
+      </div>
     </div>
   </header>
 
+  <section class="opening" id="film" aria-label="FigArchitect highlights" aria-roledescription="carousel">
+    <div class="showcase">
+      <article class="panel gallery-slide" data-pos="-1" aria-label="Figure gallery" aria-roledescription="slide" aria-hidden="true">
+        <div class="mosaic" aria-hidden="true"></div>
+        <div class="panel-copy" inert>
+          <strong>Figure gallery</strong>
+          <p>20 scientific figures in editable SVG</p>
+          <a href="#gallery">Explore examples <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+        </div>
+      </article>
+      <article class="panel feature" data-pos="0" aria-label="FigArchitect demo" aria-roledescription="slide">
+        <video id="opening-video" muted playsinline preload="metadata" width="1920" height="1080"
+          aria-label="An audio encoder diagram is built from text. A dashed connection becomes a solid orange arrow."
+          src="assets/FigArchitect-Hero.mp4"></video>
+        <div class="feature-cover">
+          <img src="assets/optics.jpg" alt="" width="1752" height="898" fetchpriority="high">
+          <div class="panel-copy">
+            <strong>FigArchitect</strong>
+            <p>From text to editable scientific figures</p>
+            <a href="#project">Learn more <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+          </div>
+        </div>
+        <button class="playback" type="button" aria-controls="opening-video" aria-label="Play demo" hidden>
+          <svg width="16" height="16" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path class="play-icon" d="M4 2L16 9 4 16Z"/><path class="pause-icon" d="M4 3h3.5v12H4zM11 3h3.5v12H11z"/></svg>
+          <span>0:10</span>
+        </button>
+      </article>
+      <article class="panel cost-slide" data-pos="1" aria-label="Benchmark results" aria-roledescription="slide" aria-hidden="true">
+        <svg class="stream" viewBox="0 0 1600 840" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <div class="panel-copy" inert>
+          <strong>≈93%</strong>
+          <p>Lower estimated API cost per figure</p>
+          <small>FigArchitect–Qwen ($0.121) vs. Codex–Astra ($1.852)</small>
+          <a href="#results">See benchmarks <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
+        </div>
+      </article>
+    </div>
+    <div class="showcase-controls" role="group" aria-label="Choose a highlight">
+      <button type="button" class="step" aria-label="Previous slide"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13 3l-7 7 7 7"/></svg></button>
+      <div class="slide-dots">
+        <button type="button" aria-label="Figure gallery"></button>
+        <button type="button" aria-label="FigArchitect demo" aria-current="true"></button>
+        <button type="button" aria-label="Benchmark results"></button>
+      </div>
+      <button type="button" class="step" aria-label="Next slide"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3l7 7-7 7"/></svg></button>
+    </div>
+  </section>
+
   <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
+    <section class="hero" id="project" aria-labelledby="hero-title">
       <div class="frame hero-grid">
         <div class="hero-copy">
           <h1 id="hero-title" aria-label="FigArchitect: Multimodal Agent Policies for Native Editable Scientific Figure Generation"><span>FigArchitect</span><span class="hero-subtitle">Multimodal Agent Policies for Native Editable Scientific Figure Generation</span></h1>
