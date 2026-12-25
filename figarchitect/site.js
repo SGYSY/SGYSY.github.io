@@ -255,7 +255,9 @@ function initShowcase() {
   }
   stream.innerHTML = contours.join('');
 
-  let current = 1, inView = false, timer;
+  let current = 1, inView = false;
+  video.muted = true;
+  video.autoplay = !reducedMotion.matches;
   let mode = 'cover';
   let userPaused = false;
   const active = () => current === 1 && inView && !document.hidden;
@@ -274,7 +276,6 @@ function initShowcase() {
   }
   function startDemo() {
     if (!active()) return;
-    clearTimeout(timer);
     if (mode === 'cover') video.currentTime = 0;
     mode = 'demo';
     userPaused = false;
@@ -286,13 +287,12 @@ function initShowcase() {
     });
   }
   function sync() {
-    clearTimeout(timer);
     if (!active()) { video.pause(); return; }
     if (userPaused) return;
     if (mode === 'demo') {
       if (video.paused) startDemo();
     } else if (!reducedMotion.matches && document.activeElement !== learn) {
-      timer = setTimeout(startDemo, 6000);
+      startDemo();
     }
   }
   video.addEventListener('playing', () => {
@@ -318,10 +318,8 @@ function initShowcase() {
   });
   learn.addEventListener('focus',sync);
   learn.addEventListener('blur',sync);
-  learn.addEventListener('mouseenter',() => clearTimeout(timer));
-  learn.addEventListener('mouseleave',sync);
   document.addEventListener('visibilitychange',sync);
-  reducedMotion.addEventListener('change',() => { showCover(); sync(); });
+  reducedMotion.addEventListener('change',() => { video.autoplay = !reducedMotion.matches; showCover(); sync(); });
   new IntersectionObserver(([entry]) => {
     inView = entry.intersectionRatio >= .3;
     sync();
